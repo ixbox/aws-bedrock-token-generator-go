@@ -1,0 +1,16 @@
+# Binaries
+/bin/
+/dist/
+
+# Local environment
+.mise.local.toml
+
+# Go
+*.exe
+*.test
+*.out
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
