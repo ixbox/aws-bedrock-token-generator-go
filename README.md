@@ -133,7 +133,28 @@ Tokens cannot be refreshed. Generate a new one when it expires.
 - AWS credentials with permission to use Amazon Bedrock
 - An AWS region where Bedrock is available
 
-For MFA-enabled assume-role profiles, the CLI prompts for an MFA code by default, or you can pass `--mfa-token`.
+### AWS IAM Identity Center (SSO)
+
+If your profile uses AWS SSO, sign in **before** generating a token. This tool reads credentials from the same default chain as the AWS CLI and does not run `sso login` for you.
+
+```bash
+aws sso login --profile my-sso-profile
+bedrock-token-generator --profile my-sso-profile --region ap-northeast-1
+```
+
+With `AWS_PROFILE`:
+
+```bash
+export AWS_PROFILE=my-sso-profile
+aws sso login
+bedrock-token-generator --region ap-northeast-1
+```
+
+If the SSO session has expired, run `aws sso login` again. The Bedrock token lifetime is also limited by the remaining SSO session duration.
+
+### MFA assume-role profiles
+
+For profiles that assume a role with `mfa_serial`, the CLI prompts for an MFA code by default, or you can pass `--mfa-token`.
 
 ## Development
 
